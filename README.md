@@ -9,7 +9,7 @@
   [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
   [![Bubble Tea](https://img.shields.io/badge/Bubble_Tea-1.3.10-5A56E9?style=for-the-badge)](https://github.com/charmbracelet/bubbletea)
 
-  [Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Controls](#-controls) • [Color Schemes](#-color-schemes)
+  [Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Web Build](#-web-build) • [Controls](#-controls) • [Color Schemes](#-color-schemes)
 
 </div>
 
@@ -100,6 +100,36 @@ go run ./cmd/game-of-life
 
 ---
 
+## [🌐] Web Build
+
+This repo now includes a browser/WebGPU app in `web/` that reuses the Go simulation via WASM.
+
+### Build + Run (Web)
+
+```bash
+# install web dependencies
+npm --prefix web install
+
+# build wasm + run vite dev server
+make web-dev
+```
+
+### Production Build
+
+```bash
+make web-build
+```
+
+Static output is generated in `web/dist`.
+
+### Web docs
+
+- `docs/webgpu-todo.md` - implementation checklist
+- `docs/webgpu-explanation.md` - architecture notes
+- `docs/web-deploy.md` - deploy steps (Vercel/Netlify/Cloudflare Pages)
+
+---
+
 ## [🎮] Controls
 
 ### Main Controls
@@ -168,6 +198,8 @@ game-of-life/
 ├── cmd/
 │   └── game-of-life/         # appplication entry point
 │       └── main.go
+│   └── game-of-life-wasm/    # wasm entrypoint for browser API
+│       └── main.go
 ├── internal/
 │   ├── game/                 # Core game logic
 │   │   └── state.go          # Board,cell states, rules
@@ -175,9 +207,14 @@ game-of-life/
 │       ├── model.go          # Main Bubble Tea model
 │       ├── setup.go          # Setup screen
 │       └── colors.go         # Color scheme definitions
+├── web/                      # TypeScript + Vite + WebGPU frontend
+│   ├── public/               # wasm_exec.js + game_of_life.wasm
+│   └── src/                  # app + renderer + tests
+├── docs/                     # architecture + TODO + deploy docs
 ├── assets/                   # Media assets
 │   ├── screenshots/          
 │   └── gifs/                 
+├── Makefile                  # wasm/web helper targets
 ├── go.mod                    # Go module definition
 ├── go.sum                    # Dependency checksums
 └── README.md                 # This file

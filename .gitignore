@@ -30,3 +30,16 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Web build artifacts
+web/node_modules/*
+web/dist/*
+web/public/game_of_life.wasm
+web/public/wasm_exec.js
+web/.vite/
+web/.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+web/web/node_modules/*
